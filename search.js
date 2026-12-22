@@ -21,4 +21,5 @@ function render(){
 fetch('search.json').then(function(r){return r.json()}).then(function(j){D=j;
   var m=/[?&]q=([^&]*)/.exec(location.search);if(m)q.value=decodeURIComponent(m[1]);render()});
 q.addEventListener('input',render);
+Array.prototype.forEach.call(document.querySelectorAll('.tips button'),function(b){b.onclick=function(){q.value=b.textContent;render()}});
 })();
