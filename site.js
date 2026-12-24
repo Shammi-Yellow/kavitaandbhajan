@@ -11,6 +11,11 @@ d.addEventListener('click',function(e){
   var i=c.querySelector('img');if(i)i.style.viewTransitionName='poem';
 });
 addEventListener('pageshow',function(e){if(e.persisted)d.querySelectorAll('a.card img,a.leaf img').forEach(function(i){i.style.viewTransitionName=''})});
+// visitor count (GoatCounter, no cookies), on the live site only; opening the site once with #toggle-goatcounter stops counting that browser
+if(location.hostname==='shammi-yellow.github.io'){
+  var g=d.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter','https://MYCODE.goatcounter.com/count');d.head.appendChild(g);
+}
 d.addEventListener('DOMContentLoaded',function(){
   // keep the current section in view in the menu
   var cur=d.querySelector('nav.genres [aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-40;
